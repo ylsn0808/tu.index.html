@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能播放器</title>
+<style>
+body {
+    background-color: #121212;
+    color: #ffffff;
+    font-family: "Microsoft YaHei", sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+    color: #ffcc00;
+}
+.section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+video, audio {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+.download a {
+    display: block;
+    color: #ffcc00;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px 0;
+}
+.download a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<h1>智能播放器</h1>
+<div id="player-container"></div>
+
+<script>
+// 获取 URL 参数
+const urlParams = new URLSearchParams(window.location.search);
+const container = document.getElementById("player-container");
+
+// 视频
+const videoUrl = urlParams.get("video");
+if(videoUrl){
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<h2>🎬 视频播放</h2><video controls src="${videoUrl}">你的浏览器不支持视频播放。</video>`;
+    container.appendChild(section);
+}
+
+// 音乐
+const musicUrl = urlParams.get("music");
+if(musicUrl){
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<h2>🎵 音乐播放</h2><audio controls src="${musicUrl}">你的浏览器不支持音频播放。</audio>`;
+    container.appendChild(section);
+}
+
+// 图片
+const imageUrl = urlParams.get("image");
+if(imageUrl){
+    const section = document.createElement("div");
+    section.className = "section";
+    section.innerHTML = `<h2>🖼 图片展示</h2><img src="${imageUrl}" alt="图片">`;
+    container.appendChild(section);
+}
+
+// 文件下载
+const fileUrl = urlParams.get("file");
+if(fileUrl){
+    const section = document.createElement("div");
+    section.className = "section download";
+    section.innerHTML = `<h2>📦 文件下载</h2><a href="${fileUrl}" download>点击下载文件</a>`;
+    container.appendChild(section);
+}
+</script>
+</body>
+</html>
